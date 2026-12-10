@@ -461,6 +461,44 @@
       .area-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1); }
       .area-fig:hover img { transform: scale(1.045); }
 
+      /* Listings */
+      .list-lead { color: var(--ink-soft); font-size: 1.02rem; margin: -14px 0 36px; max-width: 42em; }
+      .list-grid { display: grid; gap: 28px; }
+      @media (min-width: 760px) { .list-grid { grid-template-columns: repeat(2, 1fr); } }
+      .listing {
+        border: 2px solid var(--line); background: var(--card); box-shadow: var(--shadow);
+        padding: 24px 24px 26px;
+        display: flex; flex-direction: column;
+      }
+      .listing .lst-tag {
+        align-self: flex-start;
+        background: var(--accent); color: #16130f;
+        border: 1.5px solid #131311;
+        font-weight: 900; font-size: 0.8rem; letter-spacing: 0.14em;
+        padding: 2px 10px; margin-bottom: 14px;
+      }
+      .listing h3 {
+        font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 900;
+        font-size: 1.32rem; line-height: 1.45;
+      }
+      .listing .lst-price {
+        font-family: "Anton", "Noto Sans TC", sans-serif;
+        font-size: 2.35rem; line-height: 1.1; letter-spacing: 0.02em;
+        color: var(--accent-ink); margin-top: 10px;
+      }
+      .listing .lst-price span { font-family: "Noto Sans TC", sans-serif; font-size: 1rem; font-weight: 900; margin-left: 5px; }
+      .listing dl { margin: 16px 0 22px; }
+      .listing .row {
+        display: grid; grid-template-columns: 4.2em 1fr; gap: 12px;
+        padding: 7px 0; border-bottom: 1px dashed var(--line-soft);
+      }
+      .listing .row:last-child { border-bottom: none; }
+      .listing dt { color: var(--ink-soft); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em; }
+      .listing dd { margin: 0; font-weight: 700; font-size: 0.97rem; }
+      .listing .lst-link { margin-top: auto; align-self: flex-start; }
+      .list-note { margin-top: 44px; border-top: 2px solid var(--line); padding-top: 18px; color: var(--ink-soft); font-size: 0.95rem; }
+      .list-note a { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
       /* Contact */
       .contact-grid { display: grid; gap: 40px; }
       @media (min-width: 920px) { .contact-grid { grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; } }
@@ -580,6 +618,7 @@
           <a href="#about">關於</a>
           <a href="#services">服務</a>
           <a href="#area">區域</a>
+          <a href="#listings">物件</a>
           <a href="#contact">聯絡</a>
         </nav>
       </div>
@@ -795,11 +834,162 @@
         </div>
       </section>
 
+      <!-- 待售物件 -->
+      <section id="listings">
+        <div class="wrap">
+          <div class="sec-top rv">
+            <span class="idx">06</span>
+            <h2><small>LISTINGS</small>待售物件</h2>
+          </div>
+          <p class="list-lead rv">以下是我目前在台灣房屋官網刊登中的待售物件，點進每一筆的「查看官網詳情」可看完整照片、格局圖與詳細資料。</p>
+          <div class="list-grid">
+            <article class="listing rv">
+              <span class="lst-tag">低於實價登錄</span>
+              <h3>北屯低價輕屋齡低於實登兩房車位（幸福森林）</h3>
+              <p class="lst-price">998<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>大樓</dd></div>
+                <div class="row"><dt>屋齡</dt><dd>12.6 年</dd></div>
+                <div class="row"><dt>樓層</dt><dd>3 / 12 樓</dd></div>
+                <div class="row"><dt>格局</dt><dd>2 房 2 廳 1 衛</dd></div>
+                <div class="row"><dt>坪數</dt><dd>34.02 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>台中市北屯區太和東街</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TB02524368" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+
+            <article class="listing rv">
+              <h3>全新13間電梯透套投報近5%A（中央公園旁）</h3>
+              <p class="lst-price">5,200<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>透天別墅</dd></div>
+                <div class="row"><dt>屋齡</dt><dd>0.7 年</dd></div>
+                <div class="row"><dt>樓層</dt><dd>1-5 / 5 樓</dd></div>
+                <div class="row"><dt>格局</dt><dd>13 房 0 廳 13 衛</dd></div>
+                <div class="row"><dt>坪數</dt><dd>94.43 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>台中市北屯區中清路二段</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TB02524367" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+
+            <article class="listing rv">
+              <h3>全新13間電梯透套投報近5%B（中央公園旁）</h3>
+              <p class="lst-price">5,200<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>透天別墅</dd></div>
+                <div class="row"><dt>屋齡</dt><dd>0.7 年</dd></div>
+                <div class="row"><dt>樓層</dt><dd>1-5 / 5 樓</dd></div>
+                <div class="row"><dt>格局</dt><dd>13 房 0 廳 13 衛</dd></div>
+                <div class="row"><dt>坪數</dt><dd>94.43 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>台中市北屯區中清路二段</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TB02524369" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+
+            <article class="listing rv">
+              <h3>中科東海投資首選全新電梯透套</h3>
+              <p class="lst-price">4,188<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>透天別墅</dd></div>
+                <div class="row"><dt>屋齡</dt><dd>1.8 年</dd></div>
+                <div class="row"><dt>樓層</dt><dd>1-5 / 5 樓</dd></div>
+                <div class="row"><dt>格局</dt><dd>12 房 0 廳 12 衛</dd></div>
+                <div class="row"><dt>坪數</dt><dd>108.58 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>台中市龍井區遠東街</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TB02524354" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+
+            <article class="listing rv">
+              <h3>中科東海收租王全新電梯透套</h3>
+              <p class="lst-price">4,088<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>透天別墅</dd></div>
+                <div class="row"><dt>屋齡</dt><dd>1.5 年</dd></div>
+                <div class="row"><dt>樓層</dt><dd>1-4 / 4 樓</dd></div>
+                <div class="row"><dt>格局</dt><dd>11 房 0 廳 11 衛</dd></div>
+                <div class="row"><dt>坪數</dt><dd>96.9 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>台中市龍井區遠東街</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TB02524355" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+
+            <article class="listing rv">
+              <h3>成功商圈大露台三房車位</h3>
+              <p class="lst-price">898<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>華廈</dd></div>
+                <div class="row"><dt>屋齡</dt><dd>36 年</dd></div>
+                <div class="row"><dt>樓層</dt><dd>5 / 9 樓</dd></div>
+                <div class="row"><dt>格局</dt><dd>3 房 2 廳 1 衛</dd></div>
+                <div class="row"><dt>坪數</dt><dd>43.35 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>台中市大里區向上街</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TB02524356" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+
+            <article class="listing rv">
+              <h3>中清交流道中科大雅乙工三照廠房</h3>
+              <p class="lst-price">8,600<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>廠房</dd></div>
+                <div class="row"><dt>屋齡</dt><dd>28.1 年</dd></div>
+                <div class="row"><dt>樓層</dt><dd>1 / 1 樓</dd></div>
+                <div class="row"><dt>建坪</dt><dd>128.18 坪</dd></div>
+                <div class="row"><dt>地坪</dt><dd>247.12 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>台中市大雅區中山十二路</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TB02524362" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+
+            <article class="listing rv">
+              <h3>龍井方正1分地可農保免稅首選</h3>
+              <p class="lst-price">798<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>農地</dd></div>
+                <div class="row"><dt>地坪</dt><dd>302.5 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>台中市龍井區三德段</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TB12306397" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+
+            <article class="listing rv">
+              <h3>近中科498買東海藝術街露台戶</h3>
+              <p class="lst-price">498<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>公寓</dd></div>
+                <div class="row"><dt>屋齡</dt><dd>46.6 年</dd></div>
+                <div class="row"><dt>樓層</dt><dd>2 / 4 樓</dd></div>
+                <div class="row"><dt>格局</dt><dd>3 房 2 廳 1 衛</dd></div>
+                <div class="row"><dt>坪數</dt><dd>16.57 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>台中市龍井區藝術北街</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TB02524374" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+
+            <article class="listing rv">
+              <h3>草屯親水公園電線更新三房附車位</h3>
+              <p class="lst-price">598<span>萬</span></p>
+              <dl>
+                <div class="row"><dt>類型</dt><dd>華廈</dd></div>
+                <div class="row"><dt>屋齡</dt><dd>31.8 年</dd></div>
+                <div class="row"><dt>樓層</dt><dd>1 / 6 樓</dd></div>
+                <div class="row"><dt>格局</dt><dd>3 房 2 廳 2 衛</dd></div>
+                <div class="row"><dt>坪數</dt><dd>37.96 坪</dd></div>
+                <div class="row"><dt>地址</dt><dd>南投縣草屯鎮正氣街</dd></div>
+              </dl>
+              <a class="btn btn-dark lst-link" href="https://www.twhg.com.tw/buy/TYB0000288" target="_blank" rel="noopener">查看官網詳情 →</a>
+            </article>
+          </div>
+          <p class="list-note rv">以上物件資料來自台灣房屋官網，價格與狀態以官網為準。賞屋請洽李修億 <a href="tel:0903974899">0903-974-899</a>、LINE <a href="https://line.me/ti/p/@946bhwbo" target="_blank" rel="noopener">@946bhwbo</a>。</p>
+        </div>
+      </section>
+
       <!-- 聯絡方式 -->
       <section id="contact">
         <div class="wrap">
           <div class="sec-top rv">
-            <span class="idx">06</span>
+            <span class="idx">07</span>
             <h2><small>CONTACT</small>聯絡方式</h2>
           </div>
           <div class="contact-grid">
