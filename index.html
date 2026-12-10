@@ -530,6 +530,38 @@
       .list-note { margin-top: 44px; border-top: 2px solid var(--line); padding-top: 18px; color: var(--ink-soft); font-size: 0.95rem; }
       .list-note a { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
+      /* Market & policy */
+      .market-grid { display: grid; gap: 28px; }
+      @media (min-width: 900px) {
+        .market-grid { grid-template-columns: 1fr 1fr; }
+        .mkt-card.wide { grid-column: 1 / -1; }
+        .mkt-card.wide .mkt-list { columns: 2; column-gap: 48px; }
+        .mkt-card.wide .mkt-list li { break-inside: avoid; }
+      }
+      .mkt-card { border: 2px solid var(--line); background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .mkt-head {
+        background: var(--ink); color: var(--paper);
+        padding: 14px 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+      }
+      @media (prefers-color-scheme: dark) { .mkt-head { background: var(--paper); color: #131311; } }
+      .mkt-head h3 { font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 900; font-size: 1.35rem; }
+      .mkt-head .lat { font-family: "Anton", "Noto Sans TC", sans-serif; font-size: 0.78rem; letter-spacing: 0.3em; color: var(--accent); }
+      .mkt-date { padding: 16px 24px 0; font-weight: 900; color: var(--accent-ink); letter-spacing: 0.04em; }
+      .mkt-list { list-style: none; margin: 0; padding: 6px 24px 10px; }
+      .mkt-list li { position: relative; padding: 12px 0 12px 22px; border-bottom: 1px dashed var(--line-soft); }
+      .mkt-list li:last-child { border-bottom: none; }
+      .mkt-list li::before { content: ""; position: absolute; left: 0; top: 1.5em; width: 9px; height: 9px; background: var(--accent); }
+      .mkt-list .fig { font-family: "Anton", "Noto Sans TC", sans-serif; color: var(--accent-ink); letter-spacing: 0.02em; }
+      .mkt-src { margin-top: auto; padding: 16px 24px 20px; border-top: 2px solid var(--line); }
+      .mkt-src .src-label { display: block; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.18em; color: var(--ink-soft); margin-bottom: 6px; }
+      .mkt-src a {
+        display: block; padding: 4px 0;
+        font-weight: 700;
+        text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px;
+      }
+      .mkt-src a:hover { color: var(--accent-ink); }
+      .market-note { margin-top: 40px; border-top: 2px solid var(--line); padding-top: 18px; color: var(--ink-soft); font-size: 0.93rem; }
+
       /* Contact */
       .contact-grid { display: grid; gap: 40px; }
       @media (min-width: 920px) { .contact-grid { grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; } }
@@ -650,6 +682,7 @@
           <a href="#services">服務</a>
           <a href="#area">區域</a>
           <a href="#listings">物件</a>
+          <a href="#market">房市</a>
           <a href="#contact">聯絡</a>
         </nav>
       </div>
@@ -1080,11 +1113,68 @@
         </div>
       </section>
 
+      <!-- 台中房市・政策即時 -->
+      <section id="market">
+        <div class="wrap">
+          <div class="sec-top rv">
+            <span class="idx">07</span>
+            <h2><small>MARKET &amp; POLICY</small>台中房市・政策即時</h2>
+          </div>
+          <div class="market-grid">
+            <article class="mkt-card rv">
+              <div class="mkt-head"><h3>央行政策</h3><span class="lat">CENTRAL BANK</span></div>
+              <p class="mkt-date">2026 年 9 月 17 日理監事會決議</p>
+              <ul class="mkt-list">
+                <li>利率連 <span class="fig">10</span> 凍，重貼現率維持年息 <span class="fig">2%</span></li>
+                <li>第二戶房貸上限由 <span class="fig">6</span> 成放寬至 <span class="fig">7</span> 成，2026/9/18 起實施</li>
+                <li>刪除購地貸款「切結於一定期間內動工興建」規定</li>
+                <li>全體銀行不動產貸款集中度降至 <span class="fig">34.44%</span>，低於 2024 年 6 月高點 <span class="fig">37.61%</span></li>
+              </ul>
+              <div class="mkt-src">
+                <span class="src-label">原文連結</span>
+                <a href="https://www.businesstoday.com.tw/article/category/183025/post/202609170029/?utm_source=businesstoday&amp;utm_medium=search&amp;utm_campaign=article" target="_blank" rel="noopener">今周刊〈央行利率連10凍、第二房貸款上限升回7成〉</a>
+                <a href="https://pchome.megatime.com.tw/news/cat1/20261002/79093280406398312101.html" target="_blank" rel="noopener">PChome 股市〈央行房市管制微幅鬆綁：第二戶房貸成數升至7成〉</a>
+              </div>
+            </article>
+
+            <article class="mkt-card rv rv-d1">
+              <div class="mkt-head"><h3>中央政策</h3><span class="lat">GOVERNMENT POLICY</span></div>
+              <ul class="mkt-list">
+                <li>青安 <span class="fig">3.0</span> 自 2026/8/1 上路：年所得 <span class="fig">200</span> 萬排富、申貸須未滿 <span class="fig">50</span> 歲、房屋總價分級上限，額度最高 <span class="fig">1,000</span> 萬、寬限期最長 <span class="fig">5</span> 年，婚育家庭加碼</li>
+                <li>囤房稅 <span class="fig">2.0</span>：非自住稅率 <span class="fig">2%～4.8%</span> 全國歸戶，自住降為 <span class="fig">1%</span></li>
+                <li>平均地權條例：限制換約轉售、私法人購屋許可制，炒作最高罰 <span class="fig">5,000</span> 萬</li>
+              </ul>
+              <div class="mkt-src">
+                <span class="src-label">原文連結</span>
+                <a href="https://www.ytyut.com/modules/news/article.php?storyid=8906" target="_blank" rel="noopener">詠騰不動產〈2026 買房前必看！平均地權、囤房稅2.0、七波信用管制到新青安〉</a>
+              </div>
+            </article>
+
+            <article class="mkt-card wide rv">
+              <div class="mkt-head"><h3>台中房市</h3><span class="lat">TAICHUNG MARKET</span></div>
+              <ul class="mkt-list">
+                <li>前三季建物買賣移轉 <span class="fig">28,813</span> 棟，年減 <span class="fig">7.8%</span>；第 3 季實價登錄交易量 <span class="fig">3,004</span> 件、總金額 <span class="fig">456.8</span> 億，雙雙寫近年低點</li>
+                <li>住宅開工戶數年減 <span class="fig">55.1%</span>，但交屋潮湧現，第 3 季建物第一次登記 <span class="fig">15,111</span> 棟、季增 <span class="fig">39.5%</span></li>
+                <li>預售屋 2026/6–11 均價 <span class="fig">56.1</span> 萬/坪、成交量減 <span class="fig">21%</span>；北屯成交量居冠、西屯均價最高 <span class="fig">73.7</span> 萬/坪</li>
+                <li>中古大樓單價約 <span class="fig">33–35</span> 萬/坪盤整，平均總價 <span class="fig">1,596</span> 萬</li>
+              </ul>
+              <div class="mkt-src">
+                <span class="src-label">原文連結</span>
+                <a href="https://house.ettoday.net/news/3283620" target="_blank" rel="noopener">ETtoday 房產雲〈央行連2鬆也沒用！台中房市交易探低點 住宅開工量暴跌55％〉</a>
+                <a href="https://www.rtube.com.tw/articles/10382" target="_blank" rel="noopener">rtube〈台中預售屋均價漲2.8%，成交量卻少21%？〉</a>
+                <a href="https://cchousetw.com/guide/taichung-districts-price-trends-2026/" target="_blank" rel="noopener">黃建誠〈同一個台中，有人漲有人跌：北屯、北區、太平房價怎麼看〉</a>
+              </div>
+            </article>
+          </div>
+          <p class="market-note rv">最後更新：2026-12-10；資料來源：中央銀行、財政部、內政部、台中市地政局、實價登錄；政策與數據會變動，實際以官方公告與承貸銀行為準；本版面為市場資訊整理，不構成投資建議。</p>
+        </div>
+      </section>
+
       <!-- 聯絡方式 -->
       <section id="contact">
         <div class="wrap">
           <div class="sec-top rv">
-            <span class="idx">07</span>
+            <span class="idx">08</span>
             <h2><small>CONTACT</small>聯絡方式</h2>
           </div>
           <div class="contact-grid">
