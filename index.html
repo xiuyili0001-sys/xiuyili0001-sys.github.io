@@ -317,6 +317,28 @@
       .marquee-track .lat { font-family: "Anton", "Noto Sans TC", sans-serif; letter-spacing: 0.14em; }
       @keyframes marquee { to { transform: translateX(-50%); } }
 
+      /* ---------- Manifesto ---------- */
+      .manifesto { padding: clamp(84px, 13vh, 140px) 0; border-bottom: 2px solid var(--line); }
+      .manifesto .m-label {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: "Anton", "Noto Sans TC", sans-serif;
+        font-size: 0.82rem; letter-spacing: 0.34em;
+        color: var(--accent-ink);
+        margin-bottom: 30px;
+      }
+      .manifesto .m-label::before { content: ""; width: 34px; height: 3px; background: var(--accent); }
+      .manifesto p {
+        font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 900;
+        font-size: clamp(1.85rem, 5.4vw, 3.5rem);
+        line-height: 1.55; letter-spacing: 0.02em;
+      }
+      .manifesto .mline { display: block; }
+      .manifesto .mline.hl { color: var(--accent-ink); }
+      @media (min-width: 820px) {
+        .manifesto .mline:nth-child(2) { padding-left: 1.2em; }
+        .manifesto .mline:nth-child(3) { padding-left: 2.4em; }
+      }
+
       /* ---------- Sections ---------- */
       section { padding: clamp(72px, 11vh, 120px) 0 0; }
       .sec-top {
@@ -746,6 +768,18 @@
           <span>買屋&nbsp;✦&nbsp;賣屋&nbsp;✦&nbsp;<span class="lat">LAND</span>&nbsp;土地&nbsp;✦&nbsp;租賃&nbsp;✦&nbsp;實價登錄行情&nbsp;✦&nbsp;<span class="lat">SERVICE FIRST</span>&nbsp;✦&nbsp;</span>
           <span>買屋&nbsp;✦&nbsp;賣屋&nbsp;✦&nbsp;<span class="lat">LAND</span>&nbsp;土地&nbsp;✦&nbsp;租賃&nbsp;✦&nbsp;實價登錄行情&nbsp;✦&nbsp;<span class="lat">SERVICE FIRST</span>&nbsp;✦&nbsp;</span>
         </div>
+      </div>
+    </div>
+
+    <!-- 品牌宣言 -->
+    <div class="manifesto">
+      <div class="wrap">
+        <span class="m-label rv">MANIFESTO — 品牌宣言</span>
+        <p class="rv rv-d1">
+          <span class="mline hl">我們不以預算衡量服務，只以誠信回饋信任。</span>
+          <span class="mline">因為我們知道，每一把開啟新家的鑰匙，</span>
+          <span class="mline">都是您腳踏實地奮鬥而來的榮耀。</span>
+        </p>
       </div>
     </div>
 
