@@ -916,6 +916,9 @@ section{clip-path:inset(0 0 0 0);transition:clip-path .8s ease}
 .hero{background:#f7f4ec!important;color:var(--ink)}
 .hero h1,.hero p,.hero .lead{color:var(--ink)!important}
 .hero::before{background:conic-gradient(from 200deg at 65% 45%,transparent 0deg,rgba(255,90,31,0) 40deg,rgba(255,90,31,.45) 62deg,rgba(255,183,3,.35) 78deg,transparent 105deg)}
+</style><style id="spectrum-fix">
+.hero::before{width:auto!important;height:auto!important;right:auto!important;top:auto!important;inset:-40%!important;opacity:1!important;z-index:0}
+.hero>*{position:relative;z-index:1}
 </style></head>
   <body>
     <div class="topbar">
