@@ -921,6 +921,11 @@ section{clip-path:inset(0 0 0 0);transition:clip-path .8s ease}
 .hero>*{position:relative;z-index:1}
 </style><style id="listing-fix">
 .listing.rv{opacity:1!important;transform:none!important}
+</style><style id="hero-fix3">
+.hero-city{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important}
+.hero::before{position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none}
+.hero .wrap{position:relative!important;z-index:2!important}
+.rv{opacity:1!important;transform:none!important}
 </style></head>
   <body>
     <div class="topbar">
