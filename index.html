@@ -2758,5 +2758,24 @@ document.addEventListener('DOMContentLoaded',()=>{
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
  document.querySelectorAll('section,.list-card,.lst-card').forEach(el=>{el.classList.add('abd-reveal');io.observe(el)});
 });
-</script><script>document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector('#faq');if(f){const d=document.createElement('div');d.className='nap-block';d.innerHTML='<div><h3>李修億｜台灣房屋｜洲際穗豐</h3><p>406 台中市北屯區崇德十路一段 540 號<br>0903-974-899｜LINE @946bhwbo｜每天 08:00–22:00<br>營業員證號 (113)登字第461949號</p></div><a class="btn btn-fire" href="https://line.me/ti/p/@946bhwbo">加 LINE 諮詢</a>';f.parentNode.insertBefore(d,f)}})</script></body>
+</script><script>document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector('#faq');if(f){const d=document.createElement('div');d.className='nap-block';d.innerHTML='<div><h3>李修億｜台灣房屋｜洲際穗豐</h3><p>406 台中市北屯區崇德十路一段 540 號<br>0903-974-899｜LINE @946bhwbo｜每天 08:00–22:00<br>營業員證號 (113)登字第461949號</p></div><a class="btn btn-fire" href="https://line.me/ti/p/@946bhwbo">加 LINE 諮詢</a>';f.parentNode.insertBefore(d,f)}})</script><script id="pagination">
+document.addEventListener('DOMContentLoaded',function(){
+ var grid=document.querySelector('.list-grid'); if(!grid)return;
+ var cards=[].slice.call(grid.querySelectorAll('.listing')); var per=6,page=1,filter='all';
+ var bar=document.createElement('div');bar.style.cssText='display:flex;gap:10px;justify-content:center;margin:28px 0;flex-wrap:wrap';
+ grid.after(bar);
+ function match(c){return filter==='all'||(filter==='below'?c.dataset.below==='1':c.dataset.type===filter)}
+ function render(){
+  var visible=cards.filter(match);
+  var pages=Math.max(1,Math.ceil(visible.length/per)); if(page>pages)page=pages;
+  cards.forEach(function(c){c.style.display='none'});
+  visible.forEach(function(c,i){if(i>=(page-1)*per&&i<page*per)c.style.display=''});
+  bar.innerHTML='';
+  for(var p=1;p<=pages;p++){(function(p){var b=document.createElement('button');b.textContent=p;b.style.cssText='padding:10px 16px;border:2px solid #131311;background:'+(p===page?'#ff5a1f':'#fff')+';font-weight:900;cursor:pointer';b.onclick=function(){page=p;render()};bar.appendChild(b)})(p)}
+ }
+ render();
+ var sel=document.getElementById('typeFilter');
+ if(sel)sel.addEventListener('change',function(){filter=sel.value;page=1;render()});
+});
+</script></body>
 </html>
