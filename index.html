@@ -848,7 +848,24 @@
   gtag('js', new Date());
   gtag('config', 'G-DV3C2DMYFY');
 </script>
-</head>
+<style id="abd-preview">
+/* A hero */
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem)!important;line-height:1.15!important}
+.abd-stats{display:flex;gap:0;border:2px solid var(--ink);margin:22px 0 0}
+.abd-stats div{flex:1;padding:14px 18px;border-right:2px solid var(--ink)}
+.abd-stats div:last-child{border-right:0;background:var(--accent);color:#fff}
+.abd-stats b{font-family:Anton,"Noto Sans TC",sans-serif;font-size:1.9rem;display:block;line-height:1}
+.abd-stats span{font-size:.85rem}
+/* B cards */
+.list-card,.lst-card{transition:transform .25s ease,box-shadow .25s ease}
+.list-card:hover,.lst-card:hover{transform:translateY(-4px);box-shadow:8px 8px 0 var(--ink)}
+.list-card img,.lst-card img{transition:transform .4s ease}
+.list-card:hover img,.lst-card:hover img{transform:scale(1.04)}
+/* D motion */
+.abd-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.abd-reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.abd-reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style></head>
   <body>
     <div class="topbar">
       <div class="topbar-in">
@@ -2725,5 +2742,15 @@
         }
       })();
     </script>
-  </body>
+  <script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const hero=document.querySelector('.hero-grid')?.firstElementChild||document.querySelector('.hero');
+ if(hero){const d=document.createElement('div');d.className='abd-stats';
+ d.innerHTML='<div><b data-n="60">0</b><span>在售物件</span></div><div><b data-n="1">0</b><span>低於實價登錄</span></div><div><b>LINE</b><span>@946bhwbo</span></div>';
+ hero.appendChild(d);
+ d.querySelectorAll('b[data-n]').forEach(el=>{const n=+el.dataset.n;let i=0;const t=setInterval(()=>{i++;el.textContent=i;if(i>=n)clearInterval(t)},n>10?25:300)});}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+ document.querySelectorAll('section,.list-card,.lst-card').forEach(el=>{el.classList.add('abd-reveal');io.observe(el)});
+});
+</script></body>
 </html>
