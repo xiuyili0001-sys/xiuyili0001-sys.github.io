@@ -2771,5 +2771,21 @@ document.addEventListener('DOMContentLoaded',function(){
   });
  });
 });
+</script><script id="pagination">
+document.addEventListener('DOMContentLoaded',function(){
+ var grid=document.querySelector('.list-grid'); if(!grid)return;
+ var cards=[].slice.call(grid.querySelectorAll('.listing')); var per=6,page=1;
+ var bar=document.createElement('div');bar.style.cssText='display:flex;gap:10px;justify-content:center;margin:28px 0;flex-wrap:wrap';
+ grid.after(bar);
+ function render(){
+  var visible=cards.filter(function(c){return c.style.display!=='none'});
+  var pages=Math.max(1,Math.ceil(visible.length/per)); if(page>pages)page=pages;
+  visible.forEach(function(c,i){c.style.display=(i>=(page-1)*per&&i<page*per)?'':'none'});
+  bar.innerHTML='';
+  for(var p=1;p<=pages;p++){(function(p){var b=document.createElement('button');b.textContent=p;b.style.cssText='padding:10px 16px;border:2px solid #131311;background:'+(p===page?'#ff5a1f':'#fff')+';font-weight:900;cursor:pointer';b.onclick=function(){page=p;render()};bar.appendChild(b)})(p)}
+ }
+ render();
+ var sel=document.getElementById('typeFilter'); if(sel)sel.addEventListener('change',function(){page=1;setTimeout(render,50)});
+});
 </script></body>
 </html>
